@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertScope — X.509 certificate workbench</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">CS</span>
+    <div>
+      <h1>CertScope</h1>
+      <p>Offline X.509 certificate workbench</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="demoBtn" class="btn ghost" type="button">Load demo</button>
+    <button id="uploadBtn" class="btn ghost" type="button">Open .pem</button>
+    <input id="fileInput" type="file" accept=".pem,.crt,.cer,.txt" hidden>
+    <button id="themeBtn" class="btn ghost" type="button">Theme</button>
+    <button id="helpBtn" class="btn ghost" type="button">?</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="pane list-pane">
+    <div class="pane-head"><h2>Certificates</h2></div>
+    <div id="certList" class="cert-list"></div>
+    <div class="timeline-wrap">
+      <h3>Validity timeline</h3>
+      <canvas id="timeline" width="260" height="180"></canvas>
+    </div>
+  </aside>
+
+  <section class="pane detail-pane">
+    <div class="pane-head"><h2>Details &amp; risk</h2></div>
+    <div id="detailView" class="detail-view"></div>
+    <div class="check-row">
+      <input id="hostInput" placeholder="hostname to check (e.g. app.example.com)">
+      <button id="hostCheckBtn" class="btn primary small" type="button">Check host</button>
+    </div>
+    <div id="hostResult" class="host-result"></div>
+    <div class="key-row">
+      <textarea id="keyInput" placeholder="Paste private key PEM to verify match (optional)"></textarea>
+      <button id="keyCheckBtn" class="btn ghost small" type="button">Match key</button>
+    </div>
+    <div id="keyResult" class="key-result"></div>
+  </section>
+
+  <aside class="pane chain-pane">
+    <div class="pane-head"><h2>Chain &amp; blast radius</h2></div>
+    <div id="chainView" class="chain-view"></div>
+    <div class="blast-controls">
+      <h3>Blast radius simulator</h3>
+      <select id="blastTarget"></select>
+      <button id="blastBtn" class="btn primary small" type="button">Simulate expiry/removal</button>
+    </div>
+    <div id="blastView" class="blast-view"></div>
+    <div class="paste-block">
+      <textarea id="pemInput" placeholder="Paste PEM bundle here…"></textarea>
+      <button id="analyzeBtn" class="btn primary" type="button">Analyze</button>
+    </div>
+  </aside>
+</main>
+
+<dialog id="helpDialog">
+  <h2>Keyboard shortcuts</h2>
+  <ul>
+    <li><kbd>Ctrl/Cmd+Enter</kbd> Analyze pasted bundle</li>
+    <li><kbd>t</kbd> Toggle theme</li>
+    <li><kbd>Esc</kbd> Close dialogs</li>
+    <li><kbd>?</kbd> Help</li>
+  </ul>
+  <button id="closeHelp" class="btn primary" type="button">Close</button>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

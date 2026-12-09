@@ -1,0 +1,16 @@
+{
+  "name": "certscope",
+  "version": "1.0.0",
+  "description": "CertScope — offline X.509 certificate workbench: parse bundles, build chains, score risk, check hostnames, and simulate expiry/CA cascade impact. One Node process, zero network.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": { "certscope": "src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js serve --port 8140",
+    "serve": "node src/cli.js serve",
+    "test": "node --test tests/*.test.js",
+    "lint": "node --check src/server.js && node --check src/cli.js && node --check src/engine.js && node --check static/app.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

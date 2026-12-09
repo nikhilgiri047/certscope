@@ -1,0 +1,6 @@
+services:
+  certscope:
+    build: .
+    ports:
+      - "8140:8140"
+volumes: {}
