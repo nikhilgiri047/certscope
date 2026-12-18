@@ -1,19 +1,6 @@
 # CertScope
 
-Offline X.509 certificate workbench.
-
-![tests](https://img.shields.io/badge/tests-10%20passing-brightgreen)
-![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
-![network](https://img.shields.io/badge/network-offline-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-green)
-
-One Node process. Zero npm dependencies. Zero network calls.
-
-## What it does
-
-Parse PEM bundles, build chains, score risk, check hostnames and private-key matches, and simulate the blast radius of an expiring or removed certificate.
-
-## Visual proof
+Offline X.509 certificate workbench. Built for DevOps and security engineers who need to manage PKI across environments without network access.
 
 ![CertScope dashboard](docs/screenshots/overview.png)
 
@@ -26,6 +13,19 @@ npm run lint       # syntax check
 npm start          # http://127.0.0.1:8140
 ```
 
+Expected: a local dashboard opens with PEM bundle loaded and risk scores displayed.
+
+## Why it exists
+
+Existing certificate tools often require network access or only work with single files. CertScope is fully offline and handles bundles — so you can see the full blast radius when one certificate expires, and verify private-key matches across a whole chain.
+
+## Who it's for
+
+- DevOps engineers managing certificates across environments
+- Security teams auditing PKI compliance
+- DevOps teams rotating certificates without downtime
+- Anyone who needs to verify hostname/SAN and private-key matches in bulk
+
 ## Key features
 
 - Parse PEM bundles and base64 DER certificates
@@ -36,12 +36,24 @@ npm start          # http://127.0.0.1:8140
 - Blast-radius simulator for expiry and removal
 - Light and dark themes, keyboard shortcuts, 360px layout, strict CSP
 
-## Why it matters
+## Badges
+
+![tests](https://img.shields.io/badge/tests-10%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+## Documentation
+
+- `docs/` — API reference, certificate chain guide, blast radius method
 
 ## Contributing
-See CONTRIBUTING.md.
 
-Existing certificate tools often require network access or only work with single files. CertScope is fully offline and handles bundles — so you can see the full blast radius when one certificate expires.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
 
 ## License
 
