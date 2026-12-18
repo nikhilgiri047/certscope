@@ -2,6 +2,11 @@
 
 Offline X.509 certificate workbench.
 
+![tests](https://img.shields.io/badge/tests-10%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 One Node process. Zero npm dependencies. Zero network calls.
 
 ## What it does
@@ -32,6 +37,9 @@ npm start          # http://127.0.0.1:8140
 - Light and dark themes, keyboard shortcuts, 360px layout, strict CSP
 
 ## Why it matters
+
+## Contributing
+See CONTRIBUTING.md.
 
 Existing certificate tools often require network access or only work with single files. CertScope is fully offline and handles bundles — so you can see the full blast radius when one certificate expires.
 
