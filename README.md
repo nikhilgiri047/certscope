@@ -1,52 +1,40 @@
 # CertScope
 
-**Offline X.509 certificate workbench.** Parse PEM bundles, build chains, score
-risk, check hostnames and private-key matches, and simulate the blast radius of an
-expiring or removed certificate. One Node process, zero network.
+Offline X.509 certificate workbench.
 
-```
-$ certscope serve
-# open http://127.0.0.1:8140
-```
+One Node process. Zero npm dependencies. Zero network calls.
 
-## World-first
+## What it does
 
-Offline certificate blast-radius simulation: select a certificate in a bundle and
-see every dependent certificate that would become invalid if it expired or was
-removed. See `docs/PRIOR_ART.md` and `docs/DESIGN.md`.
+Parse PEM bundles, build chains, score risk, check hostnames and private-key matches, and simulate the blast radius of an expiring or removed certificate.
 
-## Quickstart
+## Visual proof
+
+![CertScope dashboard](docs/screenshots/overview.png)
+
+## Quick start
 
 ```bash
 cd certscope
-npm test          # 10 tests
-npm run lint      # node --check
-npm start         # http://127.0.0.1:8140
+npm test           # 10 tests, node --test
+npm run lint       # syntax check
+npm start          # http://127.0.0.1:8140
 ```
 
-## Features
+## Key features
 
-- Parse PEM bundles (and base64 DER).
-- Validity timeline and risk score.
-- Chain view with completeness status.
-- Hostname and private-key matching.
-- Blast-radius simulator.
-- Light/dark themes, keyboard shortcuts, 360px layout, strict CSP.
+- Parse PEM bundles and base64 DER certificates
+- Validity timeline with per-certificate risk score
+- Chain view with completeness status
+- Hostname verification against SAN / CN
+- Private-key matching (check that a key belongs to a certificate)
+- Blast-radius simulator for expiry and removal
+- Light and dark themes, keyboard shortcuts, 360px layout, strict CSP
 
-## Docker
+## Why it matters
 
-```bash
-docker compose up --build
-```
-
-## Docs
-
-- `docs/DESIGN.md`
-- `docs/ARCHITECTURE.md`
-- `docs/API.md`
-- `docs/PRIOR_ART.md`
-- `docs/BENCHMARKS.md`
+Existing certificate tools often require network access or only work with single files. CertScope is fully offline and handles bundles — so you can see the full blast radius when one certificate expires.
 
 ## License
 
-MIT.
+MIT
