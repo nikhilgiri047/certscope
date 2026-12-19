@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CertScope - Certificate Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Space Grotesk', sans-serif; }
+    .cert-card { background: linear-gradient(135deg, #1e293b, #0f172a); }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+  <nav class="bg-gray-800 py-4 px-6 border-b border-gray-700">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="text-xl font-bold tracking-wider">CertScope</div>
+      <div class="flex items-center gap-4">
+        <span class="text-sm bg-gray-700 px-3 py-1 rounded">X.509</span>
+        <span class="text-sm bg-gray-700 px-3 py-1 rounded">Chain</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Certificate Chain -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+          <h3 class="text-lg font-bold text-cyan-400 mb-4">Certificate Chain</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 bg-cyan-500 text-white rounded text-xs">Root</span>
+              <span class="text-sm text-gray-300">example.com Root CA</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 bg-blue-500 text-white rounded text-xs">Intermediate</span>
+              <span class="text-sm text-gray-300">Let's Encrypt Intermediate</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 bg-green-500 text-white rounded text-xs">Leaf</span>
+              <span class="text-sm text-gray-300">example.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expiry Risk -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+          <h3 class="text-lg font-bold text-red-400 mb-4">Expiry Risk</h3>
+          <div class="health-bar">
+            <div class="health-fill bg-red-500" style="width: 15%"></div>
+          </div>
+          <span class="text-xs text-red-400 block mt-1">15 days remaining</span>
+          <p class="text-xs text-gray-400 mt-1">Alert at 7 days</p>
+        </v3>
+
+        <!-- Cryptographic Strength -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+          <h3 class="text-lg font-bold text-green-400 mb-4">Cryptographic Strength</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-green-500/20 text-green-400 rounded p-1">RSA-2048: GOOD</div>
+            <div class="bg-yellow-500/20 text-yellow-400 rounded p-1">ECC: EXCELLENT</div>
+            <div class="bg-red-500/20 text-red-400 rounded p-1">SHA-1: WEAK</div>
+          </div>
+          <div class="mt-3">
+            <div class="text-gray-400 text-uppercase tracking-wider">Overall Score</div>
+            <div class="text-2xl font-bold text-green-400 mt-1">82/100</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        <!-- CRL Distribution Points -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+          <h3 class="text-lg font-bold text-cyan-400 mb-4">CRL Distribution</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-gray-700 rounded p-2"><span class="text-gray-500">CRL URL</span><span class="text-gray-400">✓ Present</span></div>
+            <div class="bg-gray-700 rounded p-2"><span class="text-gray-500">OCSP URL</span><span class="text-gray-400">✓ Present</span></div>
+          </div>
+        </div>
+
+        <!-- Key Usage -->
+        <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+          <h3 class="text-lg font-bold text-cyan-400 mb-4">Key Usage</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-gray-700 rounded p-2"><span class="text-gray-500">Digital Signature</span><span class="text-gray-400">✓</span></div>
+            <div class="bg-gray-700 rounded p-2"><span class="text-gray-500">Key Encipherment</span><span class="text-gray-400">✓</span></div>
+            <div class="bg-gray-700 rounded p-2"><span class="text-gray-500">Certificate Sign</span><span class="text-gray-400">✗</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-100 text-xs text-gray-500 py-4 px-6 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto">
+      <p>CertScope v1.0.0 · Certificate chain analysis · <a href="#" class="text-blue-600 hover:underline">Export report</a></p>
+    </div>
+  </footer>
+</body>
+</html>
